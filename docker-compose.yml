@@ -1,0 +1,16 @@
+services:
+  vkquiz:
+    build: .
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      NODE_ENV: production
+      JWT_SECRET: change-this-secret-before-public-deploy
+      DATABASE_PATH: /app/data/quiz.db
+      CLIENT_URL: http://localhost:3001
+    volumes:
+      - vkquiz-data:/app/data
+
+volumes:
+  vkquiz-data:
